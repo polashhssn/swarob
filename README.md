@@ -1,17 +1,22 @@
 # swarob
 
 A Bangla keyboard for Android — phonetic typing, fixed Bangla layouts,
-and English, in one small offline app.
+and English, in one small app.
 
-**swarob 0.1** (build one) · package `com.anower.banglakeyboard` ·
+**swarob 1.0** · package `com.anower.banglakeyboard` ·
 minSdk 24 · target/compileSdk 34 · plain Java, no external libraries
 
 ## Privacy
 
-- **No INTERNET permission.** The keyboard cannot send your typing
-  anywhere: no analytics, no telemetry, no ads.
-- The only permission is `RECORD_AUDIO`, asked for the first time you
-  tap the mic. Voice typing uses the phone's own speech recognition
+- **Your typing never leaves the phone.** No analytics, no
+  telemetry, no ads. The `INTERNET` permission is used for one
+  thing only: the settings app asks GitHub at most once a day
+  whether a newer release exists (you can also tap *Check for
+  updates* in About). Nothing about you or your typing is sent,
+  and the app never downloads or installs updates itself — it
+  opens the release page in your browser.
+- The only other permission is `RECORD_AUDIO`, asked for the first
+  time you tap the mic. Voice typing uses the phone's own speech recognition
   engine (Google's), so speech goes to that engine — never to us.
 - Learned words and clipboard history stay on the device, in
   app-private storage. Password fields are never learned from, and
@@ -66,7 +71,8 @@ This produces a debug-signed APK. For a release build use
 Host-side unit tests live in `tools-test/` (plain Java, no Android
 needed). They cover phonetic mapping, fixed layouts, dictionaries,
 suggestions, number pad and auto-pad field detection, symbol pages,
-editor actions, touch handling, themes and data integrity. Example:
+editor actions, touch handling, themes, update-check version
+comparison/throttling and data integrity. Example:
 
     javac -encoding UTF-8 -d /tmp/swarob-test \
       app/src/main/java/com/anower/banglakeyboard/NumberPadLogic.java \
