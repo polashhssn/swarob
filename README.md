@@ -27,8 +27,23 @@ minSdk 24 · target/compileSdk 34 · plain Java, no external libraries
 - **Layouts:** phonetic Bangla (type `ami banglay likhi`, get
   আমি বাংলায় লিখি), জাতীয়, প্রভাত, বর্ণমালা, and English QWERTY.
   Any subset can be enabled; the space bar shows the current layout.
-- **Suggestions:** 55,694 Bangla words (including regional/dialect
-  forms and Banglish loanwords such as trash → ট্র্যাশ) and 20,000
+- **Assamese & indigenous languages** (Settings → Layout, off by
+  default): অসমীয়া phonetic (র→ৰ, ওয়→ৱ), চাকমা (Chakma script),
+  মারমা (Myanmar script), সাঁওতালি (Ol Chiki), সিলেটি নাগরি
+  (Syloti Nagri), মণিপুরী (Meitei Mayek), ম্রো (Mro script),
+  Kokborok (বাংলা) phonetic in Bengali script (Tripura
+  orthography: `bwta` → বৗতা, `awng` → অৗঙ, `'` → ʼ), and
+  হাজং phonetic (Bengali script). Languages written in Latin
+  letters (Kokborok Roman, Garo/A·chik) are typed on the
+  English layout — long-press `.` there for the Garo middle
+  dot `·`. Own-script key labels use subset Noto fonts
+  (SIL OFL 1.1, see NOTICE.md) so they render even on phones
+  whose system font lacks the script.
+- **Number row** above the keys is off by default (Settings →
+  Preferences to turn it on).
+- **Suggestions:** 56,308 Bangla words (including regional/dialect
+  forms and Banglish loanwords such as trash → ট্র্যাশ and
+  banking → ব্যাংকিং, with ংক/ঙ্ক spelling variants offered) and 20,000
   English words. Suggestions appear only after you start typing a
   word, the correct spelling comes first, and what you typed is
   never force-changed. Words you use are learned on-device
@@ -42,7 +57,8 @@ minSdk 24 · target/compileSdk 34 · plain Java, no external libraries
   middle after copying, suggestions while typing. The logo toggles
   the tools bar; the grid icon opens the app panel.
 - **Clipboard** history (text and images, sensitive clips excluded),
-  **emoji** panel (3,963 emoji, recent row), **text editor** panel
+  **emoji** panel (3,537 emoji with skin-tone variants grouped
+  into one cell each, recent row), **text editor** panel
   (select/copy/paste/cursor), **voice typing** (Bangla/English,
   continuous), undo, floating and one-handed modes, resizing.
 - **Themes:** 6 preset themes (light + dark), your own background /
@@ -84,9 +100,17 @@ comparison/throttling and data integrity. Example:
 Dictionary word lists were built from open sources only:
 FrequencyWords (OpenSubtitles frequency lists, CC-BY-SA) and
 Kaikki/Wiktextract Bengali headwords (Wiktionary, CC-BY-SA), plus
-hand-written regional, Banglish and verb-form entries. See
-`tools-data/expand_dictionary.py`. Emoji data comes from the
+hand-written regional, Banglish and verb-form entries
+(`tools-data/expand_dictionary.py`,
+`tools-data/add_banglish_words.py`). Emoji data comes from the
 Unicode emoji test file.
+
+The phonetic scheme follows the widely used Avro Phonetic
+conventions created by OmicronLab (rules reimplemented here from
+scratch; no Avro/OpenBangla code or dictionary data is included —
+OpenBangla Keyboard is GPL-3.0 and its data was not copied, and
+the iAvro autocorrect data, MPL-1.1 in its forks, was likewise
+not copied; see `NOTICE.md`).
 
 ## License
 
